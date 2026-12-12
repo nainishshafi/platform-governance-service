@@ -8,7 +8,7 @@ Security and testing (unit, integration, API, contract, E2E) are built into deve
 - **Data Flow / Trigger**: Pre-commit hook and CI call scanner; findings are redacted and returned with rule id and line.
 
 ## Production Design & Configuration
-Implemented here: BDD acceptance scenarios (pytest-bdd), unit tests, an OpenAPI contract test (`tests/test_contract.py`) and a spec traceability gate. Documented extensions: Schemathesis fuzzing and Playwright E2E in a staging environment.
+Implemented here: BDD acceptance scenarios (`pytest-bdd`), core unit tests (`tests/test_unit_core.py`, `tests/test_unit_traceability.py`), an OpenAPI contract test (`tests/test_contract.py`), a spec traceability gate (`tests/test_spec_traceability.py`), and staged pre-commit security scanning (`scan-staged.py`). Documented extensions: Schemathesis fuzzing and Playwright E2E in a staging environment.
 
 ## Best Practices
 - **Scan before commit and in CI** (defence in depth).

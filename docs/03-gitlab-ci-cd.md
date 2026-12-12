@@ -4,7 +4,7 @@
 Reusable pipeline templates embedding builds, tests, quality checks and security scans, with auditable branch and release management.
 
 ## How It Connects to the Core Solution
-- **Integration Boundary**: `core/pipeline.py` and `POST /pipeline/render` generate per-language templates.
+- **Integration Boundary**: `core/pipeline.py` and `POST /pipeline/render` generate per-language templates with pinned scanner images (`zricethezav/gitleaks:v8.18.4`, `sonarsource/sonar-scanner-cli:5.0.1`).
 - **Data Flow / Trigger**: Teams `include:` the template (add `pytest` to run the pytest-bdd specs and traceability gate) from a central project; the pipeline runs build, test, security and gated deploy stages.
 
 ## Production Design & Configuration

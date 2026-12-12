@@ -4,7 +4,7 @@
 Preferred exposure to quality gates, artifact/dependency governance and regulated (financial and public sector) delivery.
 
 ## How It Connects to the Core Solution
-- **Integration Boundary**: The `security` stage in generated pipelines contains placeholders for SonarQube and Nexus IQ jobs; `/audit` provides an action trail.
+- **Integration Boundary**: The `security` stage in generated pipelines runs fail-closed Gitleaks (`v8.18.4`), SonarQube (`5.0.1`), and Nexus IQ jobs; `/audit` provides an action trail.
 - **Data Flow / Trigger**: Generated pipelines run real `sonar-scanner` (needs `SONAR_HOST_URL`) and Nexus IQ CLI (needs `IQ_SERVER_URL`, `IQ_AUTH`, `IQ_CLI_JAR`) jobs that fail closed when unconfigured. Pipeline publishes scan results; quality gate status blocks merge; Nexus proxies dependencies and evaluates policy.
 
 ## Production Design & Configuration
