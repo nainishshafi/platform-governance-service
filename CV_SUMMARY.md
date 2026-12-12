@@ -1,0 +1,6 @@
+## CV / Resume Project Entry
+
+**Platform Governance Service** | *Python / FastAPI* *(JD-Aligned Portfolio Project built based on a Senior Platform Software Engineer, DevSecOps & AI-Assisted Engineering job description)*
+- Built a working governance API in **Python/FastAPI** implementing Gitleaks-style secret scanning, cross-environment config/secret-reference auditing, GitLab CI template rendering and spec-to-test traceability, built spec-first (requirements, Gherkin scenarios, API contract, pytest-bdd tests, REQ traceability gate) with uniform API-key auth and bounded audit logging.
+- Designed modular integration boundaries and authored technical documentation (`docs/` & `README.md`) covering **Claude Code workflows**, **Spec-Kit/BDD/TDD**, **GitLab CI/CD**, **Vault/External Secrets Operator/AWS Secrets Manager**, **Docker/OpenShift/Terraform/Ansible**, and **SonarQube/Nexus** as specified in the job description.
+- Packaged as a Git-ready repository with reproducible setup, environment templates, and architecture diagrams.
