@@ -7,6 +7,7 @@
 1. Teams submit files, per-environment config, or specs to a REST API (rate limited, API-key protected on every governed route).
 2. The service scans for secrets (Gitleaks-style, redacted output), audits config drift / plaintext secrets / unsafe prod settings, renders reusable GitLab CI templates for Python, Java, .NET and Node.js (real Gitleaks, Nexus IQ and SonarQube jobs), and checks requirement-to-code-to-test traceability.
 3. Every action is stored in a bounded audit trail with a hashed actor id, optionally persisted as JSON lines.
+
 ## Spec-Driven Workflow
 
 Spec first: [specs/spec.md](specs/spec.md) (requirements REQ-001..009) -> Gherkin scenarios in [specs/features/](specs/features) tagged `@REQ-nnn` -> [specs/contract.json](specs/contract.json) API contract -> pytest-bdd step bindings in `tests/test_features.py` -> implementation tagged `# Implements: REQ-nnn`. `tests/test_spec_traceability.py` and `tests/test_contract.py` gate the build.
@@ -57,11 +58,12 @@ flowchart LR
     Client --> MW["Body-size middleware"] --> RL["Rate limit + API key"] --> R["routers/governance"]
     R --> Core["core/: scanner, config audit, pipeline, traceability"]
     R --> Audit[("Audit ring buffer + optional JSONL")]
-    Core -. documented .-> GitLab["GitLab CI/CD"]
-    Core -. documented .-> Vault["Vault / ESO / AWS SM / SSM"]
-    Core -. documented .-> K8s["Docker / OpenShift / Terraform"]
-    Core -. documented .-> Sonar["SonarQube / Nexus"]
+    Core -. "documented" .-> GitLab["GitLab CI/CD"]
+    Core -. "documented" .-> Vault["Vault / ESO / AWS SM / SSM"]
+    Core -. "documented" .-> K8s["Docker / OpenShift / Terraform"]
+    Core -. "documented" .-> Sonar["SonarQube / Nexus"]
 ```
+
 ## Project Structure
 
 ```text
@@ -95,6 +97,7 @@ All settings are environment variables (see [.env.example](.env.example)).
 | `PLATFORM_MAX_BLOB_BYTES` / `PLATFORM_MAX_BLOBS` | `200000` / `100` | Per-file size and file count limits (413) |
 | `PLATFORM_MAX_REQUEST_BYTES` | `1000000` | Request body cap enforced on `Content-Length` and streamed bodies (413) |
 | `PLATFORM_AUDIT_MAX` / `PLATFORM_AUDIT_FILE` | `500` / unset | Ring-buffer size; optional JSONL audit file |
+
 ## Getting Started
 
 ### Installation & Setup (Windows PowerShell)
@@ -116,6 +119,7 @@ Quick check:
 ```powershell
 curl.exe -s -X POST http://localhost:8000/config/audit -H "X-API-Key: change-me-local-key" -H "Content-Type: application/json" -d '{\"environments\":{\"prod\":{\"DB_PASSWORD\":\"aws-sm://db\"}}}'
 ```
+
 ### Running Tests
 (Spec scenarios, API contract, traceability gate and unit tests — 38 tests passing in ~0.76s.)
 ```powershell
